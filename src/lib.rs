@@ -1,0 +1,66 @@
+/// Reproduces the original Python script's matching and elimination rules.
+/// A zero count has no defined result in the original script.
+pub fn calculate(first: &str, second: &str) -> Option<(&'static str, char, usize)> {
+    let mut remaining_first: Vec<char> = first.chars().collect();
+    let mut remaining_second = 0;
+    for character in second.chars() {
+        if let Some(position) = remaining_first.iter().position(|&c| c == character) {
+            remaining_first.remove(position);
+        } else {
+            remaining_second += 1;
+        }
+    }
+    let count = remaining_first.len() + remaining_second;
+    if count == 0 {
+        return None;
+    }
+    let mut letters = vec!['F', 'L', 'A', 'M', 'E', 'S'];
+    while letters.len() > 1 {
+        let index = (count - 1) % letters.len();
+        letters.remove(index);
+        let remaining = letters.len();
+        letters.rotate_left(index % remaining);
+    }
+    let result = match letters[0] {
+        'F' => "Friends",
+        'L' => "Love",
+        'A' => "Affection",
+        'M' | 'E' => "Marriage",
+        'S' => "Soulmate",
+        _ => unreachable!(),
+    };
+    Some((result, letters[0], count))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn zero_remaining_is_handled() {
+        assert_eq!(calculate("same", "same"), None);
+    }
+    #[test]
+    fn matching_is_case_sensitive() {
+        assert_eq!(calculate("A", "a").unwrap().2, 2);
+    }
+    #[test]
+    fn repeated_characters_cancel_once() {
+        assert_eq!(calculate("aab", "ab").unwrap().2, 1);
+    }
+    #[test]
+    fn keeps_original_elimination_and_mapping() {
+        let expected = [
+            ('E', "Marriage"),
+            ('F', "Friends"),
+            ('E', "Marriage"),
+            ('F', "Friends"),
+            ('M', "Marriage"),
+            ('E', "Marriage"),
+        ];
+        for (i, (letter, result)) in expected.into_iter().enumerate() {
+            let value = calculate(&"x".repeat(i + 1), "y").unwrap();
+            // Counts run from two through seven.
+            assert_eq!((value.1, value.0), (letter, result));
+        }
+    }
+}
