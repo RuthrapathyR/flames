@@ -1,3 +1,5 @@
+use std::collections::LinkedList;
+
 /// Reproduces the original Python script's matching and elimination rules.
 /// A zero count has no defined result in the original script.
 pub fn calculate(first: &str, second: &str) -> Option<(&'static str, char, usize)> {
@@ -14,14 +16,17 @@ pub fn calculate(first: &str, second: &str) -> Option<(&'static str, char, usize
     if count == 0 {
         return None;
     }
-    let mut letters = vec!['F', 'L', 'A', 'M', 'E', 'S'];
+    let mut letters: LinkedList<char> = ['F', 'L', 'A', 'M', 'E', 'S'].into_iter().collect();
     while letters.len() > 1 {
-        let index = (count - 1) % letters.len();
-        letters.remove(index);
-        let remaining = letters.len();
-        letters.rotate_left(index % remaining);
+        for _ in 0..count - 1 {
+            if let Some(letter) = letters.pop_front() {
+                letters.push_back(letter);
+            }
+        }
+        letters.pop_front();
     }
-    let result = match letters[0] {
+    let letter = *letters.front().expect("one letter remains");
+    let result = match letter {
         'F' => "Friends",
         'L' => "Love",
         'A' => "Affection",
@@ -29,7 +34,7 @@ pub fn calculate(first: &str, second: &str) -> Option<(&'static str, char, usize
         'S' => "Soulmate",
         _ => unreachable!(),
     };
-    Some((result, letters[0], count))
+    Some((result, letter, count))
 }
 
 #[cfg(test)]
