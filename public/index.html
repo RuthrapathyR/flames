@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f5ed">
+  <meta name="description" content="A little game of names and possibilities.">
+  <title>FLAMES — A little game of names</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header"><a class="brand" href="/" aria-label="FLAMES home"><span class="brand-mark">✳</span> FLAMES<span class="brand-dot">.</span></a><span class="header-note">A LITTLE GAME OF NAMES <span>✦</span></span></header>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <div class="eyebrow"><span></span> AN OLD-SCHOOL CLASSIC <span></span></div>
+        <h1 id="title">Two names.<br><em>One little spark.</em></h1>
+        <p>Remember playing FLAMES? Put two names together and see what the letters have to say.</p>
+      </section>
+      <section class="game" aria-label="FLAMES calculator">
+        <div class="card-top"><span>THE NAME GAME</span><span>✳ &nbsp; EST. FOREVER</span></div>
+        <form id="flames-form">
+          <div class="fields">
+            <div class="field"><label for="first">FIRST NAME</label><input id="first" name="first" type="text" placeholder="Your name" maxlength="100" autocomplete="off" required></div>
+            <div class="plus" aria-hidden="true">&amp;</div>
+            <div class="field"><label for="second">SECOND NAME</label><input id="second" name="second" type="text" placeholder="Their name" maxlength="100" autocomplete="off" required></div>
+          </div>
+          <button id="submit" type="submit">See what sparks <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Just for fun. Names are case-sensitive.</p>
+        </form>
+        <div id="result" class="result" aria-live="polite" hidden></div>
+      </section>
+      <section class="legend" aria-label="What FLAMES stands for"><p>WHAT'S IN A NAME?</p><div><span><b>F</b> Friends</span><span><b>L</b> Love</span><span><b>A</b> Affection</span><span><b>M</b> Marriage</span><span><b>E</b> Marriage</span><span><b>S</b> Soulmate</span></div></section>
+    </main>
+    <footer><span>MADE FOR THE CURIOUS &amp; THE HOPEFUL</span><span>IT'S ALL IN THE LETTERS <span class="footer-star">✳</span></span></footer>
+  </div>
+</body>
+</html>
