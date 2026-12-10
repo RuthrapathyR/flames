@@ -1,0 +1,15 @@
+[package]
+name = "flames-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = "0.5"
+vercel_runtime = { version = "2", features = ["axum"] }
+
+[[bin]]
+name = "flames"
+path = "api/flames.rs"
