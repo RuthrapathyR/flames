@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f5ed">
-  <meta name="description" content="A little game of names and possibilities.">
-  <title>FLAMES — A little game of names</title>
+  <meta name="description" content="Play the FLAMES calculator online. Enter two names, watch the letters eliminated, and discover your result in this classic name game.">
+  <title>FLAMES Calculator – Play the Name Game Online</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
@@ -15,7 +15,7 @@
     <main>
       <section class="intro" aria-labelledby="title">
         <div class="eyebrow"><span></span> AN OLD-SCHOOL CLASSIC <span></span></div>
-        <h1 id="title">Two names.<br><em>One little spark.</em></h1>
+        <h1 id="title">FLAMES Calculator<br><em>Two names. One little spark.</em></h1>
         <p>Remember playing FLAMES? Put two names together and see what the letters have to say.</p>
       </section>
       <section class="game" aria-label="FLAMES calculator">
@@ -33,6 +33,12 @@
         <div id="result" class="result" aria-live="polite" hidden></div>
       </section>
       <section class="legend" aria-label="What FLAMES stands for"><p>WHAT'S IN A NAME?</p><div><span><b>F</b> Friends</span><span><b>L</b> Love</span><span><b>A</b> Affection</span><span><b>M</b> Marriage</span><span><b>E</b> Marriage</span><span><b>S</b> Soulmate</span></div></section>
+      <section class="how-to" aria-labelledby="how-title">
+        <h2 id="how-title">How to play FLAMES</h2>
+        <p>Enter two names and select <strong>See what sparks</strong>. The calculator crosses out matching characters one pair at a time, counts what remains, and counts around F-L-A-M-E-S to remove letters until one is left.</p>
+        <p>For example, <strong>aab</strong> and <strong>ab</strong> have one <strong>a</strong> and one <strong>b</strong> in common. After those pairs are removed, one <strong>a</strong> remains. Counting one at a time removes F, L, A, M and E, leaving <strong>S for Soulmate</strong>.</p>
+        <p>This version is case-sensitive and counts spaces, so spelling affects the result. Both E and M mean Marriage here; other versions use different meanings. If all characters match, there is no letter left to count. FLAMES is a game just for fun.</p>
+      </section>
     </main>
     <footer><span>MADE FOR THE CURIOUS &amp; THE HOPEFUL</span><span>IT'S ALL IN THE LETTERS <span class="footer-star">✳</span></span></footer>
   </div>
