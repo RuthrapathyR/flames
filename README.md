@@ -23,4 +23,4 @@ Vercel's Rust runtime is in beta; see the [Rust runtime documentation](https://v
 
 ## Rules
 
-The calculation follows `flames.py`: matching is case-sensitive, spaces count, and both E and M mean Marriage. Each matching character is removed once. If all characters cancel, the app displays a message instead of looping indefinitely. Blank names are rejected; names are limited to 100 characters.
+The calculation follows the elimination rules in `flames.py`, with case-insensitive matching. Spaces count, and both E and M mean Marriage. Each matching character is removed once. If all characters cancel, the app displays a message instead of looping indefinitely. Blank names are rejected; names are limited to 100 characters.
