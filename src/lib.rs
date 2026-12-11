@@ -1,11 +1,11 @@
 use std::collections::LinkedList;
 
-/// Reproduces the original Python script's matching and elimination rules.
+/// Matches names without regard to case, then applies the original elimination rules.
 /// A zero count has no defined result in the original script.
 pub fn calculate(first: &str, second: &str) -> Option<(&'static str, char, usize)> {
-    let mut remaining_first: Vec<char> = first.chars().collect();
+    let mut remaining_first: Vec<char> = first.chars().flat_map(char::to_lowercase).collect();
     let mut remaining_second = 0;
-    for character in second.chars() {
+    for character in second.chars().flat_map(char::to_lowercase) {
         if let Some(position) = remaining_first.iter().position(|&c| c == character) {
             remaining_first.remove(position);
         } else {
@@ -45,8 +45,10 @@ mod tests {
         assert_eq!(calculate("same", "same"), None);
     }
     #[test]
-    fn matching_is_case_sensitive() {
-        assert_eq!(calculate("A", "a").unwrap().2, 2);
+    fn matching_is_case_insensitive() {
+        assert_eq!(calculate("A", "a"), None);
+        assert_eq!(calculate("Alice", "BOB"), calculate("alice", "bob"));
+        assert_eq!(calculate("É", "é"), None);
     }
     #[test]
     fn repeated_characters_cancel_once() {
