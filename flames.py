@@ -24,7 +24,7 @@ while True:
 if l1[0] == 'S':
     print("SOULMATE")
 elif l1[0] == 'E':
-    print("MARRIAGE")
+    print("ENEMY")
 elif l1[0] == 'M':
     print("MARRIAGE")
 elif l1[0] == 'A':

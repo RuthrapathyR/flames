@@ -30,7 +30,8 @@ pub fn calculate(first: &str, second: &str) -> Option<(&'static str, char, usize
         'F' => "Friends",
         'L' => "Love",
         'A' => "Affection",
-        'M' | 'E' => "Marriage",
+        'M' => "Marriage",
+        'E' => "Enemy",
         'S' => "Soulmate",
         _ => unreachable!(),
     };
@@ -57,12 +58,12 @@ mod tests {
     #[test]
     fn keeps_original_elimination_and_mapping() {
         let expected = [
-            ('E', "Marriage"),
+            ('E', "Enemy"),
             ('F', "Friends"),
-            ('E', "Marriage"),
+            ('E', "Enemy"),
             ('F', "Friends"),
             ('M', "Marriage"),
-            ('E', "Marriage"),
+            ('E', "Enemy"),
         ];
         for (i, (letter, result)) in expected.into_iter().enumerate() {
             let value = calculate(&"x".repeat(i + 1), "y").unwrap();
